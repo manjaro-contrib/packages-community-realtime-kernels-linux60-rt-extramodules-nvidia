@@ -23,8 +23,10 @@ replaces=("linux516-rt-nvidia" "linux517-rt-nvidia")
 options=(!strip)
 install=nvidia.install
 _durl="https://us.download.nvidia.com/XFree86/Linux-x86"
-source=("${_durl}_64/${pkgver}/NVIDIA-Linux-x86_64-${pkgver}-no-compat32.run")
-sha256sums=('5059943d57f922a7a873356dcdbb596ba034c24431eb5ca88d1e0064bf3fd98a')
+source=("${_durl}_64/${pkgver}/NVIDIA-Linux-x86_64-${pkgver}-no-compat32.run"
+    'linux60.patch')
+sha256sums=('5059943d57f922a7a873356dcdbb596ba034c24431eb5ca88d1e0064bf3fd98a'
+            '1a88816f2a7a3cda510b9de5a9903edb4eae7e3a3842669f612019833ca7ba25')
 
 _pkg="NVIDIA-Linux-x86_64-${pkgver}-no-compat32"
 
@@ -32,7 +34,7 @@ prepare() {
     sh "${_pkg}.run" --extract-only
 
     cd "${_pkg}"
-    # patches here
+    patch -p1 -i ../linux60.patch
 }
 
 build() {
